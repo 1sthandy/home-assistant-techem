@@ -1,0 +1,57 @@
+name: Fehlerbericht
+description: Einen reproduzierbaren Fehler in der Integration melden
+title: "[Fehler]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für den Fehlerbericht. Bitte keine Zugangsdaten, Token,
+        E-Mail-Adressen oder vollständigen Nutzeinheiten-IDs eintragen.
+  - type: input
+    id: integration_version
+    attributes:
+      label: Version der Integration
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: home_assistant_version
+    attributes:
+      label: Home-Assistant-Version
+      placeholder: 2026.8.3
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problembeschreibung
+      description: Was ist passiert und welches Verhalten wurde erwartet?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Schritte zum Reproduzieren
+      placeholder: |
+        1. …
+        2. …
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevante Protokolle
+      description: Bitte alle persönlichen Daten und Zugangsdaten entfernen.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Vor dem Absenden
+      options:
+        - label: Ich habe nach bestehenden Issues gesucht.
+          required: true
+        - label: Ich habe alle persönlichen Daten und Zugangsdaten entfernt.
+          required: true

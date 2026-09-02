@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Techem Home Assistant Integration</title>
+  <defs>
+    <linearGradient id="background" x1="28" y1="228" x2="228" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1479b8"/>
+      <stop offset="1" stop-color="#29a8df"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="54" fill="url(#background)"/>
+  <path d="M128 43 48 106v101c0 6 5 11 11 11h138c6 0 11-5 11-11V106L128 43Z" fill="#fff" opacity=".96"/>
+  <path d="M113 159c0 19-14 34-32 34s-32-15-32-34c0-18 32-57 32-57s32 39 32 57Z" fill="#168bcc"/>
+  <path d="M143 187c-17-18 17-27 0-45s17-27 0-45" fill="none" stroke="#ee6b3b" stroke-linecap="round" stroke-width="12"/>
+  <path d="M178 187c-17-18 17-27 0-45s17-27 0-45" fill="none" stroke="#ee6b3b" stroke-linecap="round" stroke-width="12"/>
+</svg>

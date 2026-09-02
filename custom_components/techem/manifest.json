@@ -1,0 +1,11 @@
+{
+  "domain": "techem",
+  "name": "Techem",
+  "codeowners": ["@matze19999"],
+  "config_flow": true,
+  "documentation": "https://github.com/matze19999/home-assistant-techem",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/matze19999/home-assistant-techem/issues",
+  "version": "0.1.0"
+}

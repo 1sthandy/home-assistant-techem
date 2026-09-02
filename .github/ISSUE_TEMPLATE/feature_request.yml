@@ -1,0 +1,25 @@
+name: Funktionswunsch
+description: Eine Erweiterung oder Verbesserung vorschlagen
+title: "[Wunsch]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Anwendungsfall
+      description: Welches Problem soll die gewünschte Funktion lösen?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Gewünschte Lösung
+      description: Wie sollte sich die Integration aus deiner Sicht verhalten?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativen
+      description: Welche anderen Lösungen wurden bereits ausprobiert?

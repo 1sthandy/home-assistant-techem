@@ -1,0 +1,21 @@
+# Changelog
+
+Alle nennenswerten Änderungen an diesem Projekt werden in dieser Datei
+dokumentiert. Das Format orientiert sich an
+[Keep a Changelog](https://keepachangelog.com/de/1.1.0/); die Versionierung
+folgt [Semantic Versioning](https://semver.org/lang/de/).
+
+## [0.1.0] - 2026-09-02
+
+### Hinzugefügt
+
+- Einrichtung über die Home-Assistant-Oberfläche mit E-Mail-Adresse und Passwort
+- Automatische Erkennung der zugeordneten Nutzeinheiten
+- Sensoren für Warmwasserenergie, Warmwasservolumen und Heizenergie
+- Optionaler Sensor für Heizkostenverteiler-Einheiten (HCU)
+- Automatische Aktualisierung im Abstand von zwölf Stunden
+- Erneute Authentifizierung nach ungültig gewordenen Zugangsdaten
+- Deutsche und englische Übersetzungen
+- Anonymisierte Diagnoseinformationen
+
+[0.1.0]: https://github.com/matze19999/home-assistant-techem/releases/tag/v0.1.0

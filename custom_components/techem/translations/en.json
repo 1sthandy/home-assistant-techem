@@ -1,0 +1,55 @@
+{
+  "title": "Techem",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Techem",
+        "description": "Sign in with your Techem tenant portal credentials.",
+        "data": {
+          "email": "Email address",
+          "password": "Password"
+        },
+        "data_description": {
+          "email": "Email address of your Techem tenant portal account.",
+          "password": "Password of your Techem tenant portal account."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reconnect Techem",
+        "description": "Authentication expired or was rejected. Enter your credentials again.",
+        "data": {
+          "email": "Email address",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to Techem.",
+      "invalid_auth": "The email address or password is invalid.",
+      "no_units": "No residential unit is assigned to this Techem account.",
+      "unknown": "Unexpected error. Check the logs for details."
+    },
+    "abort": {
+      "already_configured": "This Techem account is already configured.",
+      "reauth_entry_missing": "The associated integration entry could not be found.",
+      "reauth_successful": "Techem was successfully reconnected.",
+      "wrong_account": "The entered credentials belong to a different Techem account."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "hot_water_energy": {
+        "name": "Hot water energy"
+      },
+      "hot_water_volume": {
+        "name": "Hot water volume"
+      },
+      "heating_energy": {
+        "name": "Heating energy"
+      },
+      "heating_units": {
+        "name": "Heating units"
+      }
+    }
+  }
+}

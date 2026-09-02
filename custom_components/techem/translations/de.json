@@ -1,0 +1,55 @@
+{
+  "title": "Techem",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Techem verbinden",
+        "description": "Melde dich mit den Zugangsdaten des Techem-Mieterportals an.",
+        "data": {
+          "email": "E-Mail-Adresse",
+          "password": "Passwort"
+        },
+        "data_description": {
+          "email": "E-Mail-Adresse deines Techem-Mieterportal-Kontos.",
+          "password": "Passwort deines Techem-Mieterportal-Kontos."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Techem erneut verbinden",
+        "description": "Die Anmeldung ist abgelaufen oder wurde abgelehnt. Gib deine Zugangsdaten erneut ein.",
+        "data": {
+          "email": "E-Mail-Adresse",
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zu Techem fehlgeschlagen.",
+      "invalid_auth": "E-Mail-Adresse oder Passwort ist ungültig.",
+      "no_units": "Diesem Techem-Konto ist keine Nutzeinheit zugeordnet.",
+      "unknown": "Unerwarteter Fehler. Weitere Informationen stehen im Protokoll."
+    },
+    "abort": {
+      "already_configured": "Dieses Techem-Konto ist bereits eingerichtet.",
+      "reauth_entry_missing": "Der zugehörige Integrationseintrag wurde nicht gefunden.",
+      "reauth_successful": "Techem wurde erfolgreich erneut verbunden.",
+      "wrong_account": "Die eingegebenen Zugangsdaten gehören zu einem anderen Techem-Konto."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "hot_water_energy": {
+        "name": "Warmwasser Energie"
+      },
+      "hot_water_volume": {
+        "name": "Warmwasser Volumen"
+      },
+      "heating_energy": {
+        "name": "Heizung Energie"
+      },
+      "heating_units": {
+        "name": "Heizung Einheiten"
+      }
+    }
+  }
+}
