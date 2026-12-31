@@ -15,8 +15,10 @@ from .api import (
     TechemAuthenticationError,
     TechemConnectionError,
     TechemError,
+    UnitHistory,
 )
 from .const import UPDATE_INTERVAL
+from .history import async_import_history
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -44,10 +46,20 @@ class TechemDataUpdateCoordinator(
 
     async def _async_update_data(self) -> dict[str, ResidentialUnitData]:
         try:
-            return await self.client.async_get_latest_consumption()
+            history = await self.client.async_get_consumption_history()
         except TechemAuthenticationError as err:
             raise ConfigEntryAuthFailed from err
         except TechemConnectionError as err:
             raise UpdateFailed(f"Error communicating with Techem: {err}") from err
         except TechemError as err:
             raise UpdateFailed(f"Invalid response from Techem: {err}") from err
+
+        await self._async_import_history(history)
+        return {unit_id: unit.latest for unit_id, unit in history.items()}
+
+    async def _async_import_history(self, history: dict[str, UnitHistory]) -> None:
+        """Write the monthly history to the statistics without failing sensors."""
+        try:
+            await async_import_history(self.hass, history)
+        except Exception:  # The current sensors must survive a statistics problem.
+            _LOGGER.exception("Unable to import the Techem consumption history")

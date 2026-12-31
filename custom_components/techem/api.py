@@ -83,7 +83,7 @@ class ConsumptionRecord:
 
 @dataclass(frozen=True, slots=True)
 class ResidentialUnitData:
-    """Latest monthly data for one residential unit."""
+    """Monthly data for one residential unit."""
 
     unit_id: str
     period: str
@@ -99,6 +99,19 @@ class ResidentialUnitData:
             ),
             None,
         )
+
+
+@dataclass(frozen=True, slots=True)
+class UnitHistory:
+    """All available months of one residential unit, oldest first."""
+
+    months: tuple[ResidentialUnitData, ...]
+    complete: bool
+
+    @property
+    def latest(self) -> ResidentialUnitData:
+        """Return the newest month."""
+        return self.months[-1]
 
 
 def _json_mapping(value: Any, context: str) -> Mapping[str, Any]:
@@ -171,15 +184,23 @@ class TechemApiClient:
             unit_ids=unit_ids,
         )
 
-    async def async_get_latest_consumption(
+    async def async_get_consumption_history(
         self,
-    ) -> dict[str, ResidentialUnitData]:
-        """Fetch the latest available month for every residential unit."""
+    ) -> dict[str, UnitHistory]:
+        """Fetch all available months for every residential unit."""
         account = await self.async_authenticate()
-        result: dict[str, ResidentialUnitData] = {}
+        result: dict[str, UnitHistory] = {}
         for unit_id in account.unit_ids:
-            period = await self._async_get_latest_period(unit_id)
-            result[unit_id] = await self._async_get_consumption(unit_id, period)
+            *older, latest = await self._async_get_periods(unit_id)
+            months: list[ResidentialUnitData] = []
+            complete = True
+            for period in older:
+                try:
+                    months.append(await self._async_get_consumption(unit_id, period))
+                except TechemResponseError:
+                    complete = False
+            months.append(await self._async_get_consumption(unit_id, latest))
+            result[unit_id] = UnitHistory(months=tuple(months), complete=complete)
         return result
 
     async def _async_ensure_token(self) -> str:
@@ -429,7 +450,7 @@ class TechemApiClient:
                 raise TechemConnectionError("Unable to connect to Techem API") from err
         raise TechemAuthenticationError("API authorization failed")
 
-    async def _async_get_latest_period(self, unit_id: str) -> str:
+    async def _async_get_periods(self, unit_id: str) -> list[str]:
         encoded_unit = urlencode({"id": unit_id})[3:]
         payload = await self._async_api_json(
             "consumptions/residential-units/"
@@ -439,15 +460,17 @@ class TechemApiClient:
         if not isinstance(periods, list):
             raise TechemResponseError("Period list is missing")
         available = sorted(
-            str(item["period"])
-            for item in periods
-            if isinstance(item, Mapping)
-            and isinstance(item.get("period"), str)
-            and PERIOD_PATTERN.fullmatch(item["period"])
+            {
+                item["period"]
+                for item in periods
+                if isinstance(item, Mapping)
+                and isinstance(item.get("period"), str)
+                and PERIOD_PATTERN.fullmatch(item["period"])
+            }
         )
         if not available:
             raise TechemResponseError("No consumption periods available")
-        return available[-1]
+        return available
 
     async def _async_get_consumption(
         self, unit_id: str, period: str

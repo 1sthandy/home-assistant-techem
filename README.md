@@ -119,6 +119,37 @@ passenden Home-Assistant-Dashboards verwendet werden. Ein fehlender aktueller
 Kalendermonat ist nicht automatisch ein Fehler – häufig liegt bei Techem noch
 kein neuer Monatswert vor.
 
+## Verbrauchshistorie
+
+Alle Monate, die Techem liefert (höchstens 24), werden als externe
+Langzeitstatistiken gespeichert. Jeder Wert steht am Ersten seines Monats.
+Ältere, bereits gespeicherte Monate bleiben erhalten, auch wenn Techem sie
+nicht mehr liefert.
+
+| Statistik | Einheit |
+| --- | --- |
+| Techem Heizung Energie | kWh |
+| Techem Heizung Einheiten | HCU |
+| Techem Warmwasser Energie | kWh |
+| Techem Warmwasser Volumen | m³ |
+
+Die Statistiken lassen sich im Energie-Dashboard oder in einer
+Statistik-Karte verwenden:
+
+```yaml
+type: statistics-graph
+title: Heizung je Monat
+chart_type: bar
+period: month
+days_to_show: 730
+stat_types:
+  - change
+entities:
+  - techem:<nutzeinheit>_heating_kwh
+```
+
+Die genaue ID steht unter **Entwicklerwerkzeuge → Statistiken**.
+
 ## Beispiel für ein Dashboard
 
 Die tatsächlichen Entity-IDs können je nach Sprache und vorhandenen Geräten
@@ -202,7 +233,7 @@ erforderlich machen.
 Aktuelle Einschränkungen:
 
 - Unterstützt wird das deutsche Techem-Mieterportal.
-- Angezeigt wird jeweils der neueste verfügbare Monatswert.
+- Die Sensoren zeigen jeweils den neuesten verfügbaren Monatswert.
 - Historische Monate werden nicht als separate Entitäten angelegt.
 - Eine Mehrfaktor-Anmeldung oder zusätzliche interaktive Anmeldeschritte werden
   derzeit nicht unterstützt.
