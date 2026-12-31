@@ -121,7 +121,7 @@ kein neuer Monatswert vor.
 
 ## Verbrauchshistorie
 
-Alle Monate, die Techem liefert (höchstens 24), werden als externe
+Alle Monate, die Techem liefert (höchstens 120), werden als externe
 Langzeitstatistiken gespeichert. Jeder Wert steht am Ersten seines Monats.
 Ältere, bereits gespeicherte Monate bleiben erhalten, auch wenn Techem sie
 nicht mehr liefert.

@@ -37,6 +37,10 @@ USER_AGENT = (
 )
 SETTINGS_PATTERN = re.compile(r"var SETTINGS = (\{.*?\});")
 PERIOD_PATTERN = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
+# Ask for ten years first; fall back to what the portal itself requests.
+PERIOD_LIMITS = (120, 24)
+# Older months are fetched once per start, the newest ones on every update.
+REFRESHED_MONTHS = 3
 
 
 class TechemError(Exception):
@@ -106,7 +110,6 @@ class UnitHistory:
     """All available months of one residential unit, oldest first."""
 
     months: tuple[ResidentialUnitData, ...]
-    complete: bool
 
     @property
     def latest(self) -> ResidentialUnitData:
@@ -144,6 +147,7 @@ class TechemApiClient:
         self._refresh_token: str | None = None
         self._expires_at = 0.0
         self._claims: dict[str, Any] = {}
+        self._month_cache: dict[tuple[str, str], ResidentialUnitData] = {}
         self._auth_lock = asyncio.Lock()
 
     async def async_authenticate(self) -> TechemAccount:
@@ -193,14 +197,22 @@ class TechemApiClient:
         for unit_id in account.unit_ids:
             *older, latest = await self._async_get_periods(unit_id)
             months: list[ResidentialUnitData] = []
-            complete = True
-            for period in older:
-                try:
-                    months.append(await self._async_get_consumption(unit_id, period))
-                except TechemResponseError:
-                    complete = False
+            for index, period in enumerate(older):
+                key = (unit_id, period)
+                data = self._month_cache.get(key)
+                if data is None:
+                    try:
+                        data = await self._async_get_consumption(unit_id, period)
+                    except TechemError:
+                        # Keep only the unbroken run after this month, so the
+                        # running sum never skips over a gap.
+                        months.clear()
+                        continue
+                    if index < len(older) - (REFRESHED_MONTHS - 1):
+                        self._month_cache[key] = data
+                months.append(data)
             months.append(await self._async_get_consumption(unit_id, latest))
-            result[unit_id] = UnitHistory(months=tuple(months), complete=complete)
+            result[unit_id] = UnitHistory(months=tuple(months))
         return result
 
     async def _async_ensure_token(self) -> str:
@@ -452,10 +464,11 @@ class TechemApiClient:
 
     async def _async_get_periods(self, unit_id: str) -> list[str]:
         encoded_unit = urlencode({"id": unit_id})[3:]
-        payload = await self._async_api_json(
-            "consumptions/residential-units/"
-            f"{encoded_unit}/consumptions/periods?limit=24"
-        )
+        path = f"consumptions/residential-units/{encoded_unit}/consumptions/periods"
+        try:
+            payload = await self._async_api_json(f"{path}?limit={PERIOD_LIMITS[0]}")
+        except TechemResponseError:
+            payload = await self._async_api_json(f"{path}?limit={PERIOD_LIMITS[1]}")
         periods = payload.get("data")
         if not isinstance(periods, list):
             raise TechemResponseError("Period list is missing")

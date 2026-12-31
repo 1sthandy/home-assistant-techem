@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from datetime import datetime
-import logging
 from typing import Any
 
 from homeassistant.components.recorder import get_instance
@@ -30,8 +29,6 @@ from .const import (
     UNIT_KWH,
     UNIT_M3,
 )
-
-_LOGGER = logging.getLogger(__name__)
 
 # service, API unit, German name, English name, unit, unit class
 SERIES: tuple[tuple[str, str, str, str, str, str | None], ...] = (
@@ -98,13 +95,6 @@ async def async_import_history(
     german = hass.config.language.startswith("de")
 
     for index, (unit_id, unit_history) in enumerate(history.items(), start=1):
-        if not unit_history.complete:
-            # A gap would shift the running sum of all later months.
-            _LOGGER.warning(
-                "Skipping history import because some months could not be read"
-            )
-            continue
-
         for service, api_unit, name_de, name_en, unit, unit_class in SERIES:
             months = [
                 (

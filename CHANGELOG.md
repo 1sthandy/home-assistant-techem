@@ -5,6 +5,14 @@ dokumentiert. Das Format orientiert sich an
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/); die Versionierung
 folgt [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.3.0] - 2026-12-31
+
+### Geändert
+
+- Bis zu zehn Jahre Historie abfragen statt nur 24 Monate
+- Ältere Monate nur einmal je Start abrufen
+- Ein nicht lesbarer alter Monat verhindert nicht mehr den Import der neueren
+
 ## [0.2.0] - 2026-12-31
 
 ### Hinzugefügt
