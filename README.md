@@ -10,15 +10,18 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/matze19999/home-assistant-techem/releases"><img src="https://img.shields.io/github/v/release/matze19999/home-assistant-techem?style=flat-square" alt="GitHub Release"></a>
-  <a href="https://github.com/matze19999/home-assistant-techem/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/matze19999/home-assistant-techem/validate.yml?branch=main&amp;style=flat-square&amp;label=Validierung" alt="Validierung"></a>
-  <a href="https://github.com/matze19999/home-assistant-techem/blob/main/LICENSE"><img src="https://img.shields.io/github/license/matze19999/home-assistant-techem?style=flat-square" alt="MIT-Lizenz"></a>
-  <img src="https://img.shields.io/badge/HACS-Custom-41BDF5?style=flat-square" alt="HACS Custom Repository">
+  <a href="https://github.com/1sthandy/home-assistant-techem/releases"><img src="https://img.shields.io/github/v/release/1sthandy/home-assistant-techem?style=flat-square" alt="GitHub Release"></a>
+  <a href="https://github.com/1sthandy/home-assistant-techem/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/1sthandy/home-assistant-techem/validate.yml?branch=main&amp;style=flat-square&amp;label=Validierung" alt="Validierung"></a>
+  <a href="https://github.com/1sthandy/home-assistant-techem/blob/main/LICENSE"><img src="https://img.shields.io/github/license/1sthandy/home-assistant-techem?style=flat-square" alt="MIT-Lizenz"></a>
+  <img src="https://img.shields.io/badge/Marketplace-Custom-41BDF5?style=flat-square" alt="Marketplace Custom Repository">
 </p>
 
 > [!IMPORTANT]
 > Dies ist eine inoffizielle Community-Integration. Sie steht in keiner
 > Verbindung zu Techem und wird nicht von Techem unterstützt.
+
+Dies ist ein Fork von [matze19999/home-assistant-techem](https://github.com/matze19999/home-assistant-techem) von matze19999.
+Er ergänzt den Import der Verbrauchshistorie.
 
 ## Funktionen
 
@@ -41,22 +44,23 @@
 
 ## Installation
 
-### HACS (empfohlen)
+### Marketplace (empfohlen)
 
-[![Repository in HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=matze19999&repository=home-assistant-techem&category=integration)
+[![Repository im Marketplace öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=1sthandy&repository=home-assistant-techem&category=integration)
 
-Alternativ lässt sich das Repository manuell in HACS hinzufügen:
+Alternativ lässt sich das Repository von Hand hinzufügen:
 
-1. HACS in Home Assistant öffnen.
-2. Über das Menü oben rechts **Benutzerdefinierte Repositories** auswählen.
-3. `https://github.com/matze19999/home-assistant-techem` als Repository eintragen.
-4. Als Kategorie **Integration** auswählen und das Repository hinzufügen.
-5. Nach **Techem** suchen und die Integration herunterladen.
-6. Home Assistant neu starten.
+1. **Einstellungen → Marketplace** öffnen.
+2. **Über Link hinzufügen** wählen und `https://github.com/1sthandy/home-assistant-techem` eintragen.
+3. Nach **Techem** suchen und die Integration herunterladen.
+4. Home Assistant neu starten.
+
+Ist das Original bereits installiert, müssen zuerst der Techem-Eintrag und das
+Original entfernt werden, weil beide dieselbe Domain `techem` verwenden.
 
 ### Manuelle Installation
 
-1. Die [aktuelle Version](https://github.com/matze19999/home-assistant-techem/releases/latest) herunterladen.
+1. Die [aktuelle Version](https://github.com/1sthandy/home-assistant-techem/releases/latest) herunterladen.
 2. Den Ordner `custom_components/techem` nach
    `<config>/custom_components/techem` kopieren.
 3. Home Assistant neu starten.
@@ -174,7 +178,7 @@ entities:
 - Prüfen, ob der Ordner exakt `custom_components/techem` heißt.
 - Prüfen, ob sich `manifest.json` direkt in diesem Ordner befindet.
 - Home Assistant vollständig neu starten.
-- Bei einer HACS-Installation gegebenenfalls den Browser-Cache aktualisieren.
+- Bei einer Installation über den Marketplace gegebenenfalls den Browser-Cache aktualisieren.
 
 ### Anmeldung fehlgeschlagen
 
@@ -247,14 +251,14 @@ Aktuelle Einschränkungen:
 ## Entwicklung
 
 Fehlerberichte und nachvollziehbare Verbesserungsvorschläge sind unter
-[Issues](https://github.com/matze19999/home-assistant-techem/issues) willkommen.
+[Issues](https://github.com/1sthandy/home-assistant-techem/issues) willkommen.
 Bitte vor dem Erstellen eines Fehlerberichts prüfen, ob bereits ein passender
 Eintrag existiert, und wenn möglich die anonymisierten Home-Assistant-
 Diagnosedaten beifügen.
 
 Änderungen werden automatisiert mit
 [Hassfest](https://github.com/home-assistant/actions) und der
-[HACS-Validierung](https://hacs.xyz/docs/publish/action/) geprüft.
+[Marketplace-Validierung](https://contributors.home-assistant.io/marketplace/reference/validation/) geprüft.
 
 ## Lizenz
 

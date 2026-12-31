@@ -1,12 +1,14 @@
 {
   "domain": "techem",
   "name": "Techem",
-  "codeowners": ["@matze19999"],
+  "categories": ["energy.meters_monitoring", "water.meters_leak_detection"],
+  "codeowners": ["@1sthandy", "@matze19999"],
   "config_flow": true,
+  "connectivity": ["cloud"],
   "dependencies": ["recorder"],
-  "documentation": "https://github.com/matze19999/home-assistant-techem",
+  "documentation": "https://github.com/1sthandy/home-assistant-techem",
   "integration_type": "service",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/matze19999/home-assistant-techem/issues",
-  "version": "0.3.1"
+  "issue_tracker": "https://github.com/1sthandy/home-assistant-techem/issues",
+  "version": "0.3.2"
 }

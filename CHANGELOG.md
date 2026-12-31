@@ -5,6 +5,14 @@ dokumentiert. Das Format orientiert sich an
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/); die Versionierung
 folgt [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.3.2] - 2026-12-31
+
+### Geändert
+
+- Angaben nach den Richtlinien des Home-Assistant-Marketplace: Kategorien,
+  Verbindungsart, Verantwortliche, Dokumentations- und Fehlerlink des Forks
+- Installationsanleitung für den Marketplace
+
 ## [0.3.1] - 2026-12-31
 
 ### Behoben
@@ -43,3 +51,4 @@ folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Anonymisierte Diagnoseinformationen
 
 [0.1.0]: https://github.com/matze19999/home-assistant-techem/releases/tag/v0.1.0
+[0.3.2]: https://github.com/1sthandy/home-assistant-techem/releases/tag/0.3.2
