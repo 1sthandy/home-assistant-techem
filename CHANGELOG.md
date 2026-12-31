@@ -13,6 +13,10 @@ folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Ältere Monate nur einmal je Start abrufen
 - Ein nicht lesbarer alter Monat verhindert nicht mehr den Import der neueren
 
+### Behoben
+
+- Warnung beim Beenden: die HTTP-Sitzung wird gelöst statt geschlossen
+
 ## [0.2.0] - 2026-12-31
 
 ### Hinzugefügt

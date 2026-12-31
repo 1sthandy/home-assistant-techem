@@ -156,8 +156,11 @@ class TechemApiClient:
         return self.account
 
     async def async_close(self) -> None:
-        """Close the dedicated HTTP session."""
-        await self._session.close()
+        """Release the dedicated HTTP session.
+
+        Home Assistant owns the connector, so detach instead of closing.
+        """
+        self._session.detach()
 
     @property
     def account(self) -> TechemAccount:
