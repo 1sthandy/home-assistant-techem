@@ -7,6 +7,7 @@ import base64
 import hashlib
 import hmac
 import json
+import logging
 import re
 import secrets
 import time
@@ -36,6 +37,7 @@ USER_AGENT = (
     "Chrome/134.0.0.0 Safari/537.36"
 )
 SETTINGS_PATTERN = re.compile(r"var SETTINGS = (\{.*?\});")
+_LOGGER = logging.getLogger(__name__)
 PERIOD_PATTERN = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 # Ask for ten years first; fall back to what the portal itself requests.
 PERIOD_LIMITS = (120, 24)
@@ -147,7 +149,7 @@ class TechemApiClient:
         self._refresh_token: str | None = None
         self._expires_at = 0.0
         self._claims: dict[str, Any] = {}
-        self._month_cache: dict[tuple[str, str], ResidentialUnitData] = {}
+        self._month_cache: dict[tuple[str, str], ResidentialUnitData | None] = {}
         self._auth_lock = asyncio.Lock()
 
     async def async_authenticate(self) -> TechemAccount:
@@ -198,23 +200,44 @@ class TechemApiClient:
         account = await self.async_authenticate()
         result: dict[str, UnitHistory] = {}
         for unit_id in account.unit_ids:
-            *older, latest = await self._async_get_periods(unit_id)
+            periods = await self._async_get_periods(unit_id)
+            *older, latest = periods
             months: list[ResidentialUnitData] = []
+            unreadable: list[str] = []
+            error: TechemError | None = None
             for index, period in enumerate(older):
                 key = (unit_id, period)
-                data = self._month_cache.get(key)
-                if data is None:
+                if key in self._month_cache:
+                    data = self._month_cache[key]
+                else:
                     try:
                         data = await self._async_get_consumption(unit_id, period)
-                    except TechemError:
-                        # Keep only the unbroken run after this month, so the
-                        # running sum never skips over a gap.
-                        months.clear()
-                        continue
+                    except TechemError as err:
+                        unreadable.append(period)
+                        error = err
+                        if not isinstance(err, TechemResponseError):
+                            continue
+                        data = None
                     if index < len(older) - (REFRESHED_MONTHS - 1):
                         self._month_cache[key] = data
-                months.append(data)
+                if data is not None:
+                    months.append(data)
             months.append(await self._async_get_consumption(unit_id, latest))
+            _LOGGER.info(
+                "Techem lists %d months (%s to %s), %d read",
+                len(periods),
+                periods[0],
+                latest,
+                len(months),
+            )
+            if unreadable:
+                _LOGGER.warning(
+                    "%d Techem months from %s to %s could not be read: %s",
+                    len(unreadable),
+                    unreadable[0],
+                    unreadable[-1],
+                    error,
+                )
             result[unit_id] = UnitHistory(months=tuple(months))
         return result
 

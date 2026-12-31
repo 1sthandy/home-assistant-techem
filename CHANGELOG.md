@@ -5,6 +5,12 @@ dokumentiert. Das Format orientiert sich an
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/); die Versionierung
 folgt [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.3.1] - 2026-12-31
+
+### Behoben
+
+- Ein nicht lesbarer Monat verwirft nicht mehr alle älteren; er wird protokolliert
+
 ## [0.3.0] - 2026-12-31
 
 ### Geändert

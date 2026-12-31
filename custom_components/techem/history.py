@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any
 
 from homeassistant.components.recorder import get_instance
@@ -67,21 +67,24 @@ def build_statistics(
     """Turn monthly amounts (oldest first) into rows with a running sum.
 
     Techem only returns a limited number of months. The sum therefore continues
-    from what is already stored before the first month returned now.
+    from what is already stored before the first month returned now. Stored
+    months that are missing from this answer keep their amount.
     """
     if not months:
         return []
     first = months[0][0].timestamp()
     total = 0.0
+    amounts: dict[float, tuple[datetime, float]] = {}
     for row in existing:
-        if row["start"] > first:
-            break
-        total = row.get("sum") or 0.0
-        if row["start"] == first:
-            total -= row.get("state") or 0.0
+        if row["start"] < first:
+            total = row.get("sum") or 0.0
+        else:
+            start = datetime.fromtimestamp(row["start"], tz=timezone.utc)
+            amounts[row["start"]] = (start, row.get("state") or 0.0)
+    amounts.update({start.timestamp(): (start, amount) for start, amount in months})
 
     statistics: list[StatisticData] = []
-    for start, amount in months:
+    for _, (start, amount) in sorted(amounts.items()):
         total = round(total + amount, 3)
         statistics.append(StatisticData(start=start, state=amount, sum=total))
     return statistics
