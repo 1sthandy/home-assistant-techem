@@ -46,7 +46,7 @@ Er ergänzt den Import der Verbrauchshistorie.
 
 ### Marketplace (empfohlen)
 
-[![Repository im Marketplace öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=1sthandy&repository=home-assistant-techem&category=integration)
+[![Repository im Marketplace öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=1sthandy&repository=home-assistant-techem&category=integration)
 
 Alternativ lässt sich das Repository von Hand hinzufügen:
 
